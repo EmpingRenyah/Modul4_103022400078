@@ -63,7 +63,7 @@
             while (true)
             {
                 Console.WriteLine($"Current state: {screenName[(int)state]}");
-                Console.WriteLine("Enter command (power_on, power_on, start_brew, finish_brew, start_maintenance, finish_maintenance):");
+                Console.WriteLine("Enter command (power_on, power_off, start_brew, finish_brew, start_maintenance, finish_maintenance):");
                 string command = Console.ReadLine();
 
                 switch (command.ToLower())
@@ -79,7 +79,7 @@
                             Console.WriteLine("Mesin sudah menyala");
                         }
                         break;
-                    case "power_0ff":
+                    case "power_off":
                         if (state == State.STANDBY)
                         {
                             state = State.OFF;
@@ -99,7 +99,7 @@
                         }
                         break;
                     case "start_brew":
-                        if (state != State.STANDBY)
+                        if (state == State.STANDBY)
                         {
                             state = State.BREWING;
                             Console.WriteLine("Mesin Standby berubah menjadi Brewing");
@@ -118,7 +118,7 @@
                         }
                         break;
                     case "finish_brew":
-                        if (state != State.BREWING)
+                        if (state == State.BREWING)
                         {
                             state = State.STANDBY;
                             Console.WriteLine("Mesin Brewing berubah menjadi Standby");
@@ -129,7 +129,7 @@
                         }
                         break;
                     case "start_maintenance":
-                        if (state != State.STANDBY)
+                        if (state == State.STANDBY)
                         {
                             state = State.MAINTENANCE;
                             Console.WriteLine("Mesin Standby berubah menjadi Maintenance");
@@ -149,7 +149,7 @@
                         }
                         break;
                     case "finish_maintenance":
-                        if (state != State.MAINTENANCE)
+                        if (state == State.MAINTENANCE)
                         {
                             state = State.STANDBY;
                             Console.WriteLine("Mesin Maintenance berubah menjadi Standby");
